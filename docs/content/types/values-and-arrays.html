@@ -1,0 +1,5 @@
+<section class="doc-section">
+  <h2>Values and arrays</h2>
+  <p><a href="array"><code>Array()</code></a> creates an array of <code>ITEM</code> values. Indices start at 1. Use the typed <code>ArrayGet*</code> and <code>ArraySet*</code> functions to read and write elements. In the examples, <a href="aadd"><code>AAdd()</code></a> appends rows, <a href="afill"><code>AFill()</code></a> fills a range, and <a href="acopy"><code>ACopy()</code></a> copies a range to another array.</p>
+  <p>Pass the numeric sentinel <code>NIL</code> for an omitted argument in functions such as <code>AFill()</code>. Use <code>ItemType() == IT_NIL</code> to check for an empty element and <code>ItemRelease()</code> to free the array.</p>
+</section>

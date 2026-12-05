@@ -1,0 +1,11 @@
+# xDev-wtui
+*.a
+*.exe
+*.o
+*.png
+lib
+obj
+tmp
+_site/
+.vscode
+inst-to-xdev.sh
