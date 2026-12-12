@@ -1,0 +1,14 @@
+# xDev-WTUI
+
+*.a
+*.exe
+*.o
+*.png
+!docs/content/*/images/*.png
+lib
+obj
+tests
+tmp
+_site/
+.vscode
+inst-to-xdev.sh
