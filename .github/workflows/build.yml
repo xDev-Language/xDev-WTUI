@@ -1,0 +1,109 @@
+# Builds xDev-WTUI and, with each library, the programs of example/. The programs are not run:
+# they wait for a key
+#
+#   Windows (MSYS2)   clang (CLANG64)   gtwvt, gtglfw, gtsdl3, gtansi
+#                     gcc (UCRT64)      gtwvt, gtsdl3, gtansi
+#   Linux             gcc and clang     gtxwc, gtglfw, gtansi
+#   macOS             clang             gtansi, gtglfw
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: ${{ matrix.msystem }} ${{ matrix.gt }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        msystem: [ CLANG64, UCRT64 ]
+        gt: [ gtwvt, gtglfw, gtsdl3, gtansi ]
+        exclude:
+          - msystem: UCRT64
+            gt: gtglfw
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+
+      # CLANG64 has clang, UCRT64 gcc; the Makefile finds the compiler itself
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: make
+          pacboy: >-
+            ${{ matrix.msystem == 'CLANG64' && 'clang:p lld:p llvm-tools:p' || 'gcc:p' }}
+            glfw:p
+            sdl3:p
+
+      - name: Build the library
+        run: |
+          set -e
+          make GT=${{ matrix.gt }}
+
+      - name: Build the examples
+        run: |
+          set -e
+          make -C example -B GT=${{ matrix.gt }}
+
+  # gtsdl3 waits: Ubuntu 24.04 has no SDL3 package
+  linux:
+    name: Linux ${{ matrix.cc }} ${{ matrix.gt }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [ gcc, clang ]
+        gt: [ gtxwc, gtglfw, gtansi ]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the libraries
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libglfw3-dev libgl-dev
+
+      - name: Build the library
+        run: |
+          set -e
+          make CC=${{ matrix.cc }} GT=${{ matrix.gt }}
+
+      - name: Build the examples
+        run: |
+          set -e
+          make -C example -B CC=${{ matrix.cc }} GT=${{ matrix.gt }}
+
+  # GLFW comes from Homebrew; its paths go to CPATH and LIBRARY_PATH
+  macos:
+    name: macOS clang ${{ matrix.gt }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gt: [ gtansi, gtglfw ]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the libraries
+        if: matrix.gt == 'gtglfw'
+        run: |
+          set -e
+          brew install glfw
+          echo "CPATH=$(brew --prefix)/include" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
+
+      - name: Build the library
+        run: |
+          set -e
+          make CC=clang GT=${{ matrix.gt }}
+
+      - name: Build the examples
+        run: |
+          set -e
+          make -C example -B CC=clang GT=${{ matrix.gt }}

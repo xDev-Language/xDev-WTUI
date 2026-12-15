@@ -1,0 +1,58 @@
+BasedOnStyle: LLVM
+Language: Cpp
+ColumnLimit: 140
+IndentWidth: 3
+ContinuationIndentWidth: 3
+TabWidth: 3
+UseTab: Never
+BreakBeforeBraces: Allman
+IndentCaseLabels: false
+IndentPPDirectives: BeforeHash
+PPIndentWidth: 3
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: true
+SpaceBeforeParens: Never
+SpacesInParens: Custom
+SpacesInParensOptions:
+  InConditionalStatements: true
+  InCStyleCasts: true
+  InEmptyParentheses: false
+  Other: true
+SpacesInSquareBrackets: true
+SpaceAfterCStyleCast: false
+SpaceInEmptyBlock: false
+Cpp11BracedListStyle: false
+PointerAlignment: Right
+DerivePointerAlignment: false
+AlignAfterOpenBracket: Align
+AlignOperands: Align
+AlignEscapedNewlines: Left
+AlignConsecutiveMacros:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+BreakBeforeBinaryOperators: None
+BreakAfterReturnType: None
+PenaltyReturnTypeOnItsOwnLine: 1000
+MaxEmptyLinesToKeep: 1
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+  AtEndOfFile: false
+SeparateDefinitionBlocks: Always
+SortIncludes: Never
+ReflowComments: false
+InsertNewlineAtEOF: true
+AlignArrayOfStructures: Left
